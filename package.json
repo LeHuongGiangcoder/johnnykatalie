@@ -1,0 +1,36 @@
+{
+  "name": "glow-base",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "predev": "npm run content",
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint",
+    "content": "node scripts/pull-content.mjs",
+    "assets": "node scripts/import-assets.mjs",
+    "prebuild": "node scripts/check-editable.mjs && npm run content && npm run assets && node scripts/check-rsvp.mjs",
+    "test:mobile": "node scripts/test-mobile.mjs",
+    "test:edit": "node scripts/test-edit.mjs",
+    "test:unit": "node --test test/"
+  },
+  "dependencies": {
+    "@gsap/react": "^2.1.2",
+    "gsap": "^3.15.0",
+    "next": "16.4.5",
+    "react": "19.2.8",
+    "react-dom": "19.2.8"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.3.3",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^9",
+    "eslint-config-next": "16.4.5",
+    "playwright": "1.65.0",
+    "tailwindcss": "^4.3.3",
+    "typescript": "^5"
+  }
+}
